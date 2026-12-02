@@ -1,0 +1,26 @@
+
+name: Windows Virtual Machine
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+
+      - name: Check Windows Machine
+        shell: powershell
+        run: |
+          Write-Host "Windows machine is running!"
+          Write-Host "Checking Tailscale connection..."
+          tailscale status
+          Write-Host "Machine information:"
+          systeminfo
+        
